@@ -1,5 +1,14 @@
 # MutableTree
 
+The `MutableTree` implementation aims to mimic the equivalent Go `MutableTree`.
+However, the design we implement ere is such that we have encapsulated the storage and access
+to the nodes into the `NodeStorageProtocol`. Therefore, any loading, saving, deleting, managing of
+cache, memory and such is expected to be handled and delegated to the storage implementation itself.
+We are providing this struct because as part of the design process, it was implemented before eventually
+being carved out in favour of the `NodeStorageProtocol` and the `NodeProtocol`. As it may be
+useful as part of the coming development of future CosmosSwift milestones, we keep it as suc for now, albeit
+as part of the Legacy module.
+
 ``` swift
 public struct MutableTree<Storage: NodeStorageProtocol>: CustomStringConvertible
 ```
@@ -36,10 +45,15 @@ public typealias Hasher = Storage.Hasher
 
 ## Initializers
 
-### `init(_:_:)`
+### `init(_:)`
+
+We implement here a simple initializer taking a storage instance. The specific
+strategies around caching, pruning, managing memory and speed of access are
+intended to be implemented by the type of storage provided dependin on the specific
+use case.
 
 ``` swift
-public init(_ db: inout Storage, _ version: Int64) throws
+public init(_ db: inout Storage) throws
 ```
 
 ## Properties
@@ -59,7 +73,7 @@ var lastSaved: (root: Storage.Node, version: Int64)
 ### `versions`
 
 ``` swift
-var versions: [Int64: Bool]
+var versions: [Int64]
 ```
 
 ### `version`
@@ -76,41 +90,24 @@ var ndb: Storage
 
 ### `isEmpty`
 
-/        // memDB is initialized but should never be written to
-/        memDB := dbm.NewMemDB()
-/        return NewMutableTreeWithOpts(db, memDB, cacheSize, nil)
-/        if err := validateOptions(opts); err \!= nil {
-/            return nil, err
-/        }
-/
-/        ndb := newNodeDB(snapDB, recentDB, cacheSize, opts)
-/        head := \&ImmutableTree{ndb: ndb}
-/
-/        return \&MutableTree{
-/            ImmutableTree: head,
-/            lastSaved:     head.clone(),
-/            orphans:       map\[string\]int64{},
-/            versions:      map\[int64\]bool{},
-/            ndb:           ndb,
-/        }, nil
+`isEmpty` returns whether or not the tree has any keys.
 
 ``` swift
 var isEmpty: Bool
 ```
 
-### `availableVersions`
-
-``` swift
-var availableVersions: [Int64]
-```
-
 ### `hash`
+
+`hash` returns the hash of the latest saved version of the tree, as returned
+by saveVersion. If no versions have been saved, Hash returns nil.
 
 ``` swift
 var hash: Hash?
 ```
 
 ### `workingHash`
+
+`workingHash` returns the hash of the current working tree.
 
 ``` swift
 var workingHash: Hash
@@ -126,11 +123,15 @@ var description: String
 
 ### `versionExists(_:)`
 
+`versionExists` returns whether or not a version exists.
+
 ``` swift
 public func versionExists(_ version: Int64) -> Bool
 ```
 
 ### `set(key:value:)`
+
+`set` sets a key in the working tree. Nil values are not supported.
 
 ``` swift
 @discardableResult public mutating func set(key: Key, value: Value) throws -> Bool
@@ -138,32 +139,10 @@ public func versionExists(_ version: Int64) -> Bool
 
 ### `remove(key:)`
 
+`remove` removes a key from the working tree.
+
 ``` swift
 @discardableResult public mutating func remove(key: Key) -> (Value?, Bool)
-```
-
-### `lazyLoadVersion(_:)`
-
-``` swift
-public func lazyLoadVersion(_: Int64) throws -> Int64
-```
-
-### `load(version:)`
-
-``` swift
-public func load(version _: Int64 = 0) throws -> Int64
-```
-
-### `loadVersionForOverwriting(_:)`
-
-``` swift
-public mutating func loadVersionForOverwriting(_ targetVersion: Int64) throws -> Int64
-```
-
-### `getImmutable(_:)`
-
-``` swift
-public func getImmutable(_ version: Int64) throws -> ImmutableTree<Storage>
 ```
 
 ### `rollback()`
@@ -184,10 +163,10 @@ public func getVersioned(_ key: Key, _ version: Int64) throws -> (index: Int64, 
 public func saveVersion() throws -> (Hash, Int64)
 ```
 
-### `delete(_:)`
+### `deleteLast()`
 
 ``` swift
-public mutating func delete(_ version: Int64) throws
+public mutating func deleteLast() throws
 ```
 
 ### `deleteAll(from:)`

@@ -1,5 +1,15 @@
 # ImmutableTree
 
+The `ImmutableTree` implementation aims to mimic the equivalent Go `ImmutableTree`.
+However, the design we implement ere is such that we have encapsulated the storage and access
+to the nodes into the `NodeStorageProtocol`. Therefore, any loading, saving, deleting, managing of
+cache, memory and such is expected to be handled and delegated to the storage implementation itself.
+We are providing this struct because as part of the design process, it was implemented before eventually
+being carved out in favour of the `NodeStorageProtocol` and the `NodeProtocol`. As it may be
+useful as part of the coming development of future CosmosSwift milestones, we keep it as suc for now, albeit
+as part of the Legacy module.
+This tree is not thread safe.
+
 ``` swift
 public struct ImmutableTree<Storage: NodeStorageProtocol>: CustomStringConvertible
 ```
@@ -36,16 +46,15 @@ public typealias Value = Storage.Value
 
 ## Initializers
 
-### `init(_:_:)`
-
-``` swift
-public init(_ storage: Storage, _ version: Int64) throws
-```
-
 ### `init(_:)`
 
+We implement here a simple initializer taking a storage instance. The specific
+strategies around caching, pruning, managing memory and speed of access are
+intended to be implemented by the type of storage provided dependin on the specific
+use case.
+
 ``` swift
-public init(_ it: ImmutableTree)
+public init(_ storage: Storage) throws
 ```
 
 ## Properties
@@ -104,12 +113,6 @@ public func next(key: Key) -> Key?
 
 ``` swift
 public func has(_ key: Key) -> Bool
-```
-
-### `clone(_:)`
-
-``` swift
-public func clone(_ version: Int64) throws -> ImmutableTree<Storage>
 ```
 
 ### `get(_:)`
