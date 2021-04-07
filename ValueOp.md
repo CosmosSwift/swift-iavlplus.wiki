@@ -42,12 +42,6 @@ var data: Data?
 let key: Key
 ```
 
-### `proof`
-
-``` swift
-var proof: RangeProof<Node>
-```
-
 ### `type`
 
 ``` swift

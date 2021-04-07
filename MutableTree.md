@@ -169,12 +169,6 @@ public func saveVersion() throws -> (Hash, Int64)
 public mutating func deleteLast() throws
 ```
 
-### `deleteAll(from:)`
-
-``` swift
-private mutating func deleteAll(from version: Int64) throws
-```
-
 ### `getVersionedWithProof(_:_:)`
 
 ``` swift

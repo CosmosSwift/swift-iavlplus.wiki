@@ -10,12 +10,6 @@ public struct AbsenceOp<Node: NodeProtocol>: ProofOperatorProtocol, Codable
 
 ## Nested Type Aliases
 
-### `Hash`
-
-``` swift
-typealias Hash = Node.Hasher.Hash
-```
-
 ### `Key`
 
 ``` swift
@@ -45,7 +39,7 @@ var proof: RangeProof<Node>
 ### `type`
 
 ``` swift
-let type: String
+let type: String = "AbsenceOp"
 ```
 
 ## Methods

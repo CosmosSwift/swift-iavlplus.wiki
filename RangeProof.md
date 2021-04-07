@@ -74,12 +74,6 @@ var innerNodes: [PathToLeaf<Node>]
 var leaves: [ProofLeafNode<Node>]
 ```
 
-### `hashCalc`
-
-``` swift
-let hashCalc
-```
-
 ### `rootHash`
 
 ``` swift
@@ -128,10 +122,4 @@ public func verifyAbsence(_ rootHash: Hash, _ key: Key) throws
 
 ``` swift
 public func verify(_ rootHash: Hash) -> Bool
-```
-
-### `computeRootHash(_:_:_:)`
-
-``` swift
-private static func computeRootHash(_ leftPath: PathToLeaf<Node>, _ leaves: [ProofLeafNode<Node>], _ innersq: [PathToLeaf<Node>]) throws -> (rootHash: Hash, treeEnd: Bool)
 ```

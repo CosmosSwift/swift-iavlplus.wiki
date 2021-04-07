@@ -18,18 +18,6 @@ public typealias Hash = Node.Hasher.Hash
 
 ## Properties
 
-### `path`
-
-``` swift
-let path: PathToLeaf<Node>
-```
-
-### `proofLeaf`
-
-``` swift
-let proofLeaf: ProofLeafNode<Node>
-```
-
 ### `description`
 
 ``` swift

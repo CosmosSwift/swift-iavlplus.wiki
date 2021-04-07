@@ -6,7 +6,7 @@ public final class InMemoryNodeStorage<Key: Comparable & Codable & DataProtocol 
 
 ## Inheritance
 
-[`NodeStorageProtocol`](/NodeStorageProtocol)
+[`NodeStorageProtocol`](./NodeStorageProtocol)
 
 ## Nested Type Aliases
 
@@ -56,22 +56,16 @@ public init(_ root: Node, _ version: Int64)
 
 ## Properties
 
-### `roots`
-
-``` swift
-var roots
-```
-
 ### `orphans`
 
 ``` swift
-var orphans: [Hash: Int64]
+var orphans: [Hash: Int64] = [:]
 ```
 
 ### `version`
 
 ``` swift
-var version: Int64
+var version: Int64 = 0
 ```
 
 ### `versions`

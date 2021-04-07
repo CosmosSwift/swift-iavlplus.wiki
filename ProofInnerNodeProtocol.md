@@ -6,37 +6,25 @@ public protocol ProofInnerNodeProtocol
 
 ## Requirements
 
-## Node
-
-``` swift
-associatedtype Node
-```
-
-## Hash
-
-``` swift
-typealias Hash = Node.Hasher.Hash
-```
-
-## size
+### size
 
 ``` swift
 var size: Int64
 ```
 
-## side
+### side
 
 ``` swift
 var side: Side
 ```
 
-## sideHash
+### sideHash
 
 ``` swift
 var sideHash: Hash
 ```
 
-## hash(\_:)
+### hash(\_:​)
 
 ``` swift
 func hash(_ childHash: Hash) -> Hash

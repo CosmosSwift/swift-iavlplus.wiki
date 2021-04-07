@@ -22,26 +22,6 @@ public typealias Hash = Node.Hasher.Hash
 public typealias Hasher = Node.Hasher
 ```
 
-## Properties
-
-### `key`
-
-``` swift
-let key: Node.Key
-```
-
-### `valueHash`
-
-``` swift
-let valueHash: Hash
-```
-
-### `version`
-
-``` swift
-let version: Int64
-```
-
 ## Methods
 
 ### `hash()`

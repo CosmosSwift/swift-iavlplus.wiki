@@ -59,12 +59,6 @@ public init(_ storage: Storage) throws
 
 ## Properties
 
-### `ndb`
-
-``` swift
-let ndb: Storage
-```
-
 ### `root`
 
 ``` swift

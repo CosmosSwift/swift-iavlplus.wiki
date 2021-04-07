@@ -6,7 +6,7 @@ public struct ProofInnerNode<Node: NodeProtocol>: ProofInnerNodeProtocol, Codabl
 
 ## Inheritance
 
-`Codable`, [`ProofInnerNodeProtocol`](/ProofInnerNodeProtocol)
+`Codable`, [`ProofInnerNodeProtocol`](./ProofInnerNodeProtocol)
 
 ## Nested Type Aliases
 

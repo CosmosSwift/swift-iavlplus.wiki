@@ -10,55 +10,37 @@ public protocol NodeProtocol: CustomStringConvertible, Codable
 
 ## Requirements
 
-## Key
-
-``` swift
-associatedtype Key
-```
-
-## Value
-
-``` swift
-associatedtype Value
-```
-
-## Hasher
-
-``` swift
-associatedtype Hasher
-```
-
-## key
+### key
 
 ``` swift
 var key: Key
 ```
 
-## version
+### version
 
 ``` swift
 var version: Int64
 ```
 
-## value
+### value
 
 ``` swift
 var value: Value?
 ```
 
-## inner
+### inner
 
 ``` swift
 var inner: (height: Int8, size: Int64, left: Self, right: Self)?
 ```
 
-## hash
+### hash
 
 ``` swift
 var hash: Hasher.Hash
 ```
 
-## isEmpty
+### isEmpty
 
 ``` swift
 var isEmpty: Bool

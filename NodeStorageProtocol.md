@@ -10,31 +10,7 @@ public protocol NodeStorageProtocol: CustomStringConvertible
 
 ## Requirements
 
-## Node
-
-``` swift
-associatedtype Node
-```
-
-## Key
-
-``` swift
-typealias Key = Node.Key
-```
-
-## Value
-
-``` swift
-typealias Value = Node.Value
-```
-
-## Hasher
-
-``` swift
-typealias Hasher = Node.Hasher
-```
-
-## root
+### root
 
 Current working root (unless just reset or committed, not committed yet)
 
@@ -42,7 +18,7 @@ Current working root (unless just reset or committed, not committed yet)
 var root: Node
 ```
 
-## version
+### version
 
 Current working version (not committed yet)
 
@@ -50,7 +26,7 @@ Current working version (not committed yet)
 var version: Int64
 ```
 
-## versions
+### versions
 
 Orphans organized by version
 All available versions from the Storage
@@ -59,7 +35,7 @@ All available versions from the Storage
 var versions: [Int64]
 ```
 
-## root(at:)
+### root(at:​)
 
 Get the root node at provided version.
 
@@ -67,63 +43,63 @@ Get the root node at provided version.
 func root(at version: Int64) throws -> Node?
 ```
 
-### Parameters
+#### Parameters
 
-  - version: - version: requested version number
+  - version: requested version number
 
-### Returns
+#### Returns
 
 the corresponding root node or nil if doesn't exist
 
-## get(key:at:)
+### get(key:​at:​)
 
 ``` swift
 func get(key: Key, at version: Int64) throws -> (index: Int64, value: Value?)
 ```
 
-## get(index:at:)
+### get(index:​at:​)
 
 ``` swift
 func get(index: Int64, at version: Int64) throws -> (key: Key, value: Value)?
 ```
 
-## has(key:at:)
+### has(key:​at:​)
 
 ``` swift
 func has(key: Key, at version: Int64) throws -> Bool
 ```
 
-## next(key:at:)
+### next(key:​at:​)
 
 ``` swift
 func next(key: Key, at version: Int64) throws -> Key?
 ```
 
-## get(key:)
+### get(key:​)
 
 ``` swift
 func get(key: Key) throws -> (index: Int64, value: Value?)
 ```
 
-## get(index:)
+### get(index:​)
 
 ``` swift
 func get(index: Int64) throws -> (key: Key, value: Value)?
 ```
 
-## has(key:)
+### has(key:​)
 
 ``` swift
 func has(key: Key) throws -> Bool
 ```
 
-## next(key:)
+### next(key:​)
 
 ``` swift
 func next(key: Key) throws -> Key?
 ```
 
-## deleteLast()
+### deleteLast()
 
 Deletes the last saved version, adjusts the current version number accordingly
 It will delete the root and the orphans
@@ -133,7 +109,7 @@ The current version is set to the deleted version, and the current orphans are s
 func deleteLast() throws
 ```
 
-## deleteAll(from:)
+### deleteAll(from:​)
 
 Deletes all versions from version `from` onwards.
 The roots and orphans are adjusted as if deleteLast() was called as many times as needed to reach version `from`
@@ -143,7 +119,7 @@ The current version is set to from, as well as corresponding orphans list.
 func deleteAll(from: Int64) throws
 ```
 
-## rollback()
+### rollback()
 
 Rolls back all changes to the tree since last save.
 That means that the root is now the same as the root as of `version - 1` and the orphans list for version `version` is empty
@@ -153,7 +129,7 @@ That means that the root is now the same as the root as of `version - 1` and the
 func rollback()
 ```
 
-## commit()
+### commit()
 
 Commits changes to the tree by saving them in the backing Storage.
 `version` is incremented, current root is set to just saved version and orphans for this version is set to empty.
@@ -162,13 +138,13 @@ Commits changes to the tree by saving them in the backing Storage.
 func commit() throws
 ```
 
-## description
+### description
 
 ``` swift
 var description: String
 ```
 
-## set(key:value:)
+### set(key:​value:​)
 
 Adds or Updates a leaf in the tree and recalculates (hashes, size, height, balancing) the tree when required.
 When the item is updated, will return true. Returns false otherwise
@@ -178,7 +154,7 @@ This will lead to updating the tree and orphans for the current version
 func set(key: Key, value: Value) throws -> Bool
 ```
 
-## remove(key:)
+### remove(key:​)
 
 Removes the leaf with key `key` if it exists.
 If the leaf exists, removes the leaf node, returns its value and `true` and rebalances the tree as needed
@@ -189,19 +165,19 @@ If the leaf doesn't exist, returns nil fort he value and false for the removed b
 func remove(key: Key) -> (Value?, Bool)
 ```
 
-## makeEmpty()
+### makeEmpty()
 
 ``` swift
 func makeEmpty() -> Node
 ```
 
-## makeLeaf(key:value:)
+### makeLeaf(key:​value:​)
 
 ``` swift
 func makeLeaf(key: Key, value: Value) -> Node
 ```
 
-## makeInner(key:left:right:)
+### makeInner(key:​left:​right:​)
 
 ``` swift
 func makeInner(key: Key, left: Node, right: Node) -> Node

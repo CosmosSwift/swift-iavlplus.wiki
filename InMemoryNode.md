@@ -6,7 +6,7 @@ public final class InMemoryNode<Key: Comparable & Codable & DataProtocol & Initi
 
 ## Inheritance
 
-[`NodeProtocol`](/NodeProtocol)
+[`NodeProtocol`](./NodeProtocol)
 
 ## Nested Type Aliases
 
@@ -17,12 +17,6 @@ public typealias Hash = Hasher.Hash
 ```
 
 ## Initializers
-
-### `init()`
-
-``` swift
-private init()
-```
 
 ### `init(key:value:version:)`
 
@@ -38,12 +32,6 @@ public required init(key: Key, left: InMemoryNode<Key, Value, Hasher>, right: In
 
 ## Properties
 
-### `_key`
-
-``` swift
-let _key: Key?
-```
-
 ### `key`
 
 ``` swift
@@ -54,12 +42,6 @@ var key: Key
 
 ``` swift
 let version: Int64
-```
-
-### `nodeType`
-
-``` swift
-let nodeType: NodeType
 ```
 
 ### `hash`

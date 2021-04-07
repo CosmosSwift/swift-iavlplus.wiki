@@ -30,12 +30,6 @@ public init(_ array: [ProofInnerNode<Node>] = [])
 
 ## Properties
 
-### `array`
-
-``` swift
-var array: [ProofInnerNode<Node>]
-```
-
 ### `isLeftmost`
 
 ``` swift
