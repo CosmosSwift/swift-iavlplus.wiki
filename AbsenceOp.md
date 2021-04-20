@@ -39,7 +39,7 @@ var proof: RangeProof<Node>
 ### `type`
 
 ``` swift
-let type: String = "AbsenceOp"
+var type: String
 ```
 
 ## Methods
